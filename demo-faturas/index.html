@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <!-- Bloqueia qualquer conexão externa: a demonstração não fala com a API real -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Análise de Faturas - Demonstração</title>
+    <style>
+      * { box-sizing: border-box; margin: 0; min-width: 0; }
+      body { background: #f4f6fb; color: #1d2433; font: 16px/1.5 system-ui, "Segoe UI", Roboto, sans-serif; }
+      .aviso { background: #1d2433; color: #fff; text-align: center; padding: 10px 16px; font-size: 15px; }
+      header { background: #fff; border-bottom: 1px solid #e3e7ef; }
+      header div, main { max-width: 1100px; margin: auto; padding: 16px 20px; }
+      header div { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
+      h1 { font-size: 20px; }
+      h2 { font-size: 18px; margin-bottom: 14px; }
+      a { color: #4338ca; }
+      main { display: grid; gap: 20px; padding-top: 24px; padding-bottom: 48px; }
+      select { font: inherit; padding: 8px 10px; min-height: 44px; border: 1px solid #c5cbd8; border-radius: 10px; background: #fff; color: inherit; max-width: 100%; }
+      :focus-visible { outline: 3px solid #4f46e5; outline-offset: 2px; }
+      .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+      .cartao { background: #fff; border: 1px solid #e3e7ef; border-radius: 14px; padding: 20px; }
+      .cards p { color: #5b6375; font-size: 15px; }
+      .cards b { display: block; font-size: 24px; color: #1d2433; white-space: nowrap; }
+      .cards .saldo { background: #4f46e5; border-color: #4f46e5; }
+      .cards .saldo p, .cards .saldo b { color: #fff; }
+      .duas { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+      .grafico { display: flex; align-items: center; gap: 28px; }
+      #rosca { flex: none; width: 170px; height: 170px; border-radius: 50%; }
+      ul { list-style: none; padding: 0; }
+      #categorias { flex: 1; }
+      #categorias li { display: flex; align-items: center; gap: 8px; padding: 4px 0; }
+      #categorias i { flex: none; width: 12px; height: 12px; border-radius: 3px; }
+      #categorias b { margin-left: auto; white-space: nowrap; }
+      #dicas li { padding: 10px 0; border-bottom: 1px solid #e3e7ef; }
+      #dicas li:last-child { border: 0; }
+      .suave { color: #5b6375; font-size: 15px; margin-bottom: 12px; }
+      table { width: 100%; border-collapse: collapse; }
+      th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid #e3e7ef; }
+      th { color: #5b6375; font-size: 14px; }
+      th:last-child, td:last-child { text-align: right; white-space: nowrap; }
+      @media (max-width: 800px) {
+        .cards { grid-template-columns: 1fr 1fr; gap: 12px; }
+        .duas { grid-template-columns: 1fr; }
+      }
+      @media (max-width: 480px) {
+        .cartao { padding: 14px; }
+        .cards b { font-size: 19px; }
+        .grafico { flex-direction: column; align-items: stretch; }
+        #rosca { align-self: center; }
+        table { font-size: 14px; }
+        td select { padding: 6px 4px; }
+      }
+    </style>
+  </head>
+  <body>
+    <p class="aviso">Demonstração com dados fictícios. Nenhuma informação aqui é real.</p>
+    <header>
+      <div>
+        <h1>Análise de Faturas</h1>
+        <label>Mês <select id="mes"></select></label>
+        <a href="../index.html#projetos">Voltar ao portfólio</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="cards" aria-label="Resumo do mês">
+        <div class="cartao"><p>Receitas</p><b id="receitas"></b></div>
+        <div class="cartao"><p>Faturas</p><b id="faturas"></b></div>
+        <div class="cartao"><p>Gastos fixos</p><b id="fixos"></b></div>
+        <div class="cartao saldo"><p>Saldo</p><b id="saldo"></b></div>
+      </section>
+
+      <div class="duas">
+        <section class="cartao">
+          <h2>Gastos por categoria</h2>
+          <div class="grafico">
+            <div id="rosca" aria-hidden="true"></div>
+            <ul id="categorias"></ul>
+          </div>
+        </section>
+        <section class="cartao">
+          <h2>Sugestões</h2>
+          <ul id="dicas"></ul>
+        </section>
+      </div>
+
+      <section class="cartao">
+        <h2>Compras</h2>
+        <p class="suave">Troque a categoria de uma compra e veja o gráfico mudar.</p>
+        <table>
+          <thead><tr><th>Dia</th><th>Compra</th><th>Categoria</th><th>Valor</th></tr></thead>
+          <tbody id="compras"></tbody>
+        </table>
+      </section>
+    </main>
+
+    <script>
+      // Tudo aqui é inventado: lojas, valores e datas. Nada é salvo nem enviado.
+      const cores = {
+        Mercado: "#4f46e5", Alimentação: "#0ea5a0", Transporte: "#f59e0b",
+        Assinaturas: "#ec4899", Saúde: "#22a559", Outros: "#7b8496",
+      };
+      const meses = {
+        "Mês A": {
+          receitas: 4200, fixos: 1500,
+          compras: [
+            [2, "Mercado Exemplo", "Mercado", 380], [5, "Restaurante Fictício", "Alimentação", 150],
+            [8, "App de Transporte X", "Transporte", 90], [10, "Streaming Demo", "Assinaturas", 60],
+            [14, "Mercado Exemplo", "Mercado", 240], [17, "Lanchonete Modelo", "Alimentação", 80],
+            [20, "Posto Imaginário", "Transporte", 140], [25, "Farmácia Teste", "Saúde", 110],
+          ],
+        },
+        "Mês B": {
+          receitas: 4200, fixos: 1550,
+          compras: [
+            [3, "Mercado Exemplo", "Mercado", 420], [6, "Pizzaria Inventada", "Alimentação", 210],
+            [9, "Restaurante Fictício", "Alimentação", 260], [10, "Streaming Demo", "Assinaturas", 60],
+            [15, "Loja Modelo", "Outros", 190], [19, "App de Transporte X", "Transporte", 120],
+            [23, "Lanchonete Modelo", "Alimentação", 95],
+          ],
+        },
+      };
+
+      const el = (id) => document.getElementById(id);
+      const reais = (v) => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+      const criar = (tag, texto) => {
+        const e = document.createElement(tag);
+        if (texto !== undefined) e.textContent = texto;
+        return e;
+      };
+
+      function mostrarResumo() {
+        const m = meses[el("mes").value];
+        const totais = {};
+        m.compras.forEach(([, , cat, valor]) => (totais[cat] = (totais[cat] || 0) + valor));
+        const lista = Object.entries(totais).sort((a, b) => b[1] - a[1]);
+        const total = lista.reduce((s, [, v]) => s + v, 0);
+
+        el("receitas").textContent = reais(m.receitas);
+        el("faturas").textContent = reais(total);
+        el("fixos").textContent = reais(m.fixos);
+        el("saldo").textContent = reais(m.receitas - total - m.fixos);
+
+        let inicio = 0;
+        const fatias = lista.map(([cat, v]) => {
+          const fim = inicio + (v / total) * 100;
+          const fatia = `${cores[cat]} ${inicio}% ${fim}%`;
+          inicio = fim;
+          return fatia;
+        });
+        el("rosca").style.background =
+          `radial-gradient(closest-side, #fff 60%, transparent 61%), conic-gradient(${fatias.join(",")})`;
+
+        el("categorias").replaceChildren(...lista.map(([cat, v]) => {
+          const li = criar("li");
+          const cor = criar("i");
+          cor.style.background = cores[cat];
+          li.append(cor, cat, criar("b", reais(v)));
+          return li;
+        }));
+
+        const [maior, valor] = lista[0];
+        el("dicas").replaceChildren(
+          criar("li", `${maior} é a maior categoria do mês, com ${Math.round((valor / total) * 100)}% da fatura.`),
+          criar("li", `Reduzir ${maior} em 10% economizaria ${reais(valor * 0.1)} no mês.`),
+          criar("li", `Faturas e gastos fixos somam ${Math.round(((total + m.fixos) / m.receitas) * 100)}% das receitas.`)
+        );
+      }
+
+      function mostrarCompras() {
+        el("compras").replaceChildren(...meses[el("mes").value].compras.map((compra) => {
+          const [dia, nome, categoria, valor] = compra;
+          const tr = criar("tr");
+          const seletor = criar("select");
+          seletor.setAttribute("aria-label", `Categoria de ${nome}, dia ${dia}`);
+          Object.keys(cores).forEach((c) => seletor.append(new Option(c, c, false, c === categoria)));
+          seletor.addEventListener("change", () => {
+            compra[2] = seletor.value;
+            mostrarResumo();
+          });
+          const celula = criar("td");
+          celula.append(seletor);
+          tr.append(criar("td", dia), criar("td", nome), celula, criar("td", reais(valor)));
+          return tr;
+        }));
+      }
+
+      Object.keys(meses).forEach((m) => el("mes").append(new Option(m, m)));
+      el("mes").addEventListener("change", () => { mostrarResumo(); mostrarCompras(); });
+      mostrarResumo();
+      mostrarCompras();
+    </script>
+  </body>
+</html>
