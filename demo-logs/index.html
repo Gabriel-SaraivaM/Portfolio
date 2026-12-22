@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <!-- Nada sai do navegador: qualquer conexão externa é bloqueada -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Analisador de Logs - Modelo interativo</title>
+    <style>
+      * { box-sizing: border-box; margin: 0; min-width: 0; }
+      body { background: #06110f; color: #fff; font: 16px/1.5 system-ui, "Segoe UI", Roboto, sans-serif; }
+      .aviso { background: #0d5c52; text-align: center; padding: 10px 16px; font-size: 15px; }
+      header, main { max-width: 1100px; margin: auto; padding: 20px; }
+      header { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
+      h1 { font-size: 24px; }
+      h2 { font-size: 18px; margin-bottom: 12px; }
+      a { color: #4fe3cf; }
+      :focus-visible { outline: 3px solid #4fe3cf; outline-offset: 2px; }
+      main { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; padding-bottom: 48px; }
+      .larga { grid-column: 1 / -1; }
+      label { display: block; font-size: 18px; font-weight: 600; margin-bottom: 6px; }
+      .suave { color: #c9dcd8; font-size: 15px; margin-bottom: 12px; }
+      code, pre, textarea { font-family: Consolas, "Cascadia Mono", monospace; font-size: 14px; }
+      textarea, pre { width: 100%; height: 360px; padding: 16px; border: 1px solid #2d4a45; border-radius: 12px; background: #000; color: #e4f2ef; line-height: 1.6; }
+      textarea { resize: vertical; display: block; }
+      pre { overflow: auto; }
+      .botoes { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 14px; }
+      button { min-height: 44px; padding: 10px 24px; border: 1px solid #9443d8; border-radius: 50px; background: #9443d8; color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+      button:hover { background: #7a2fbb; }
+      button.vazado { background: none; border-color: #fff; }
+      button.vazado:hover { background: #fff; color: #000; }
+      .niveis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; padding: 0; list-style: none; }
+      .niveis li { padding: 16px; border-radius: 12px; background: #10231f; }
+      .niveis b { display: block; font-size: 32px; line-height: 1.2; }
+      .ERROR { color: #ff9b9b; } .WARN { color: #ffd27a; } .INFO { color: #4fe3cf; } .IGNORADAS { color: #c9dcd8; }
+      #erros { padding: 0; list-style: none; }
+      #erros li { display: flex; justify-content: space-between; gap: 20px; padding: 12px 0; border-bottom: 1px solid #2d4a45; }
+      #erros b { white-space: nowrap; }
+      #erros span { overflow-wrap: anywhere; }
+      @media (max-width: 760px) {
+        main { grid-template-columns: 1fr; }
+        .niveis { grid-template-columns: 1fr 1fr; gap: 12px; }
+        textarea, pre { height: 280px; }
+      }
+    </style>
+  </head>
+  <body>
+    <p class="aviso">
+      Modelo do projeto com log fictício. A API em C# está em desenvolvimento;
+      aqui a análise roda no seu navegador.
+    </p>
+    <header>
+      <h1>Analisador de Logs</h1>
+      <a href="../index.html#projetos">Voltar ao portfólio</a>
+    </header>
+
+    <main>
+      <section>
+        <label for="log">Log enviado</label>
+        <p class="suave">Formato: data, hora, nível, serviço e mensagem.</p>
+        <textarea id="log" spellcheck="false" wrap="off"></textarea>
+        <div class="botoes">
+          <button id="analisar">Analisar</button>
+          <button id="exemplo" class="vazado">Restaurar exemplo</button>
+        </div>
+      </section>
+
+      <section>
+        <h2>Resposta da API</h2>
+        <p class="suave"><code>POST /api/logs/analisar</code></p>
+        <pre id="json" tabindex="0" aria-label="Resposta em JSON"></pre>
+      </section>
+
+      <section class="larga" aria-live="polite">
+        <h2>Linhas por nível</h2>
+        <ul class="niveis" id="niveis"></ul>
+      </section>
+
+      <section class="larga">
+        <h2>Erros mais frequentes</h2>
+        <p class="suave">Os números viram # para agrupar o mesmo erro em pedidos diferentes.</p>
+        <ul id="erros"></ul>
+      </section>
+    </main>
+
+    <script>
+      // Log inventado, só para demonstração.
+      const EXEMPLO = `2026-01-15 08:02:11 INFO AuthService Login realizado
+2026-01-15 08:05:40 INFO PedidoService Pedido 1041 recebido
+2026-01-15 08:05:42 ERROR ErpService Tempo esgotado ao enviar pedido 1041
+2026-01-15 08:07:03 WARN PedidoService Pedido 1042 sem transportadora
+2026-01-15 08:07:05 ERROR ErpService Tempo esgotado ao enviar pedido 1042
+2026-01-15 08:09:18 ERROR ClienteService CEP inválido no cadastro 77
+2026-01-15 08:11:30 INFO PedidoService Pedido 1043 recebido
+2026-01-15 08:11:33 ERROR ErpService Tempo esgotado ao enviar pedido 1043
+2026-01-15 08:12:00 WARN BancoService Consulta demorou 5200 ms
+linha fora do formato
+2026-01-15 08:15:27 INFO ErpService Conexão restabelecida`;
+
+      const FORMATO = /^(\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}) (INFO|WARN|ERROR) (\S+) (.+)$/;
+      const el = (id) => document.getElementById(id);
+
+      // Mesma regra que a API em C# deve seguir.
+      function analisar(texto) {
+        const linhas = texto.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+        const niveis = { ERROR: 0, WARN: 0, INFO: 0 };
+        const grupos = new Map();
+        const horarios = [];
+        let ignoradas = 0;
+
+        for (const linha of linhas) {
+          const partes = linha.match(FORMATO);
+          if (!partes) { ignoradas++; continue; }
+          const [, horario, nivel, servico, mensagem] = partes;
+          niveis[nivel]++;
+          horarios.push(horario);
+          if (nivel !== "ERROR") continue;
+
+          const padrao = mensagem.replace(/\d+/g, "#");
+          const chave = `${servico}|${padrao}`;
+          const grupo = grupos.get(chave) ||
+            { servico, mensagem: padrao, quantidade: 0, primeiraOcorrencia: horario };
+          grupo.quantidade++;
+          if (horario < grupo.primeiraOcorrencia) grupo.primeiraOcorrencia = horario;
+          grupos.set(chave, grupo);
+        }
+        horarios.sort();
+        return {
+          totalLinhas: linhas.length,
+          linhasIgnoradas: ignoradas,
+          inicio: horarios[0] ?? null,
+          fim: horarios.at(-1) ?? null,
+          niveis,
+          erros: [...grupos.values()].sort((a, b) => b.quantidade - a.quantidade),
+        };
+      }
+
+      function criar(tag, texto, classe) {
+        const e = document.createElement(tag);
+        e.textContent = texto;
+        if (classe) e.className = classe;
+        return e;
+      }
+
+      function mostrar() {
+        const r = analisar(el("log").value);
+        el("json").textContent = JSON.stringify(r, null, 2);
+
+        const cartoes = [
+          ["ERROR", "Erros", r.niveis.ERROR], ["WARN", "Alertas", r.niveis.WARN],
+          ["INFO", "Informações", r.niveis.INFO], ["IGNORADAS", "Fora do formato", r.linhasIgnoradas],
+        ];
+        el("niveis").replaceChildren(...cartoes.map(([classe, nome, qtd]) => {
+          const li = criar("li", "");
+          li.append(criar("b", qtd, classe), nome);
+          return li;
+        }));
+
+        el("erros").replaceChildren(...(r.erros.length
+          ? r.erros.map((e) => {
+              const li = criar("li", "");
+              li.append(criar("span", `${e.servico}: ${e.mensagem}`), criar("b", `${e.quantidade}x`));
+              return li;
+            })
+          : [criar("li", "Nenhum erro encontrado.")]));
+      }
+
+      el("analisar").addEventListener("click", mostrar);
+      el("exemplo").addEventListener("click", () => { el("log").value = EXEMPLO; mostrar(); });
+      el("log").value = EXEMPLO;
+      mostrar();
+    </script>
+  </body>
+</html>
