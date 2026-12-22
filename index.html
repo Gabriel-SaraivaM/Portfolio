@@ -3,22 +3,36 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Gabriel Saraiva - Desenvolvedor Frontend</title>
+    <title>Gabriel Saraiva - Analista de Suporte e Sustentação</title>
+    <meta
+      name="description"
+      content="Portfólio de Gabriel Saraiva, analista de suporte e sustentação de sistemas: SQL, APIs REST, Microsoft Azure e Azure DevOps."
+/>
+    <meta name="theme-color" content="#020807" />
+
+    <!-- Prévia ao compartilhar o link no LinkedIn e no WhatsApp -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content="Gabriel Saraiva - Analista de Suporte e Sustentação" />
+    <meta
+      property="og:description"
+      content="Sustentação de sistemas, SQL, APIs REST e Microsoft Azure. Conheça minha experiência e meus projetos."
+/>
+    <meta property="og:url" content="https://gabriel-saraivam.github.io/Portifolio/" />
+
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%230d5c52'/%3E%3Ctext x='32' y='42' font-family='sans-serif' font-size='28' font-weight='700' fill='white' text-anchor='middle'%3EGS%3C/text%3E%3C/svg%3E"
+    />
 
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"
     />
-
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.14.0/devicon.min.css"
-    />
-
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Raleway:ital,wght@0,100..900;1,100..900&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Raleway:wght@500;700&display=swap"
       rel="stylesheet"
     />
 
@@ -27,231 +41,374 @@
     <link rel="stylesheet" href="./src/css/responsivo.css" />
   </head>
   <body>
-    <header class="cabecalho">
-      <a href="#">
-        <h1 class="logo">GS</h1>
-      </a>
+    <a class="pular" href="#conteudo">Ir para o conteúdo</a>
 
-      <nav class="menu">
+    <header class="cabecalho">
+      <a href="#" class="logo" aria-label="Gabriel Saraiva, voltar ao início">GS</a>
+
+      <nav class="menu" aria-label="Principal">
         <ul>
-          <li>
-            <a href="#projetos">Meus projetos</a>
-          </li>
+          <li><a href="#experiencia">Experiência</a></li>
+          <li><a href="#projetos">Projetos</a></li>
+          <li><a href="#habilidades">Habilidades</a></li>
+          <li><a href="#formacao">Formação</a></li>
+          <li><a href="#contato">Contato</a></li>
         </ul>
       </nav>
     </header>
-    <section class="home">
-      <div class="informacoes">
-        <h1>Olá! Sou Gabriel Saraiva</h1>
-        <p>Um desenvolvedor frontend em formação apaixonado por tecnologia.</p>
-        <p>
-          Estou sempre me desafiando com novos projetos e buscando feedback na
-          comunidade de programação, além de compartilhar meus conhecimentos.
-        </p>
-        <p>Ah, também sou fã de jogos, filmes e séries</p>
 
-        <ul class="redes-sociais">
+    <main id="conteudo">
+      <section class="home">
+        <div class="informacoes">
+          <h1>Olá! Sou Gabriel Saraiva</h1>
+          <p class="cargo">Analista de Suporte e Sustentação de Sistemas</p>
+          <p>
+            Desde 2022 cuido de sistemas web para o varejo de moda. Investigo
+            incidentes com SQL, logs e testes de APIs REST, crio ambientes no
+            Microsoft Azure e publico versões pelo Azure DevOps.
+          </p>
+          <p>
+            Sou pós-graduado em Desenvolvimento Full Stack e curso a pós em
+            Projetos de Cloud Computing. Nas horas vagas, sou fã de jogos, filmes
+            e séries.
+          </p>
+
+<ul class="redes-sociais">
+            <li>
+              <a
+                href="https://www.linkedin.com/in/gabriel-saraiva-52204b23b/"
+                aria-label="LinkedIn"
+                title="LinkedIn"
+                target="_blank"
+                rel="noopener"
+                ><i class="fab fa-linkedin-in" aria-hidden="true"></i
+              ></a>
+            </li>
+            <li>
+              <a
+                href="https://wa.me/5511963052979"
+                aria-label="WhatsApp"
+                title="WhatsApp"
+                target="_blank"
+                rel="noopener"
+                ><i class="fab fa-whatsapp" aria-hidden="true"></i
+              ></a>
+            </li>
+            <li>
+              <a
+                href="https://github.com/Gabriel-SaraivaM"
+                aria-label="GitHub"
+                title="GitHub"
+                target="_blank"
+                rel="noopener"
+                ><i class="fab fa-github" aria-hidden="true"></i
+              ></a>
+            </li>
+            <li>
+              <a
+                href="mailto:gabrielsaraiva40@gmail.com"
+                aria-label="E-mail"
+                title="E-mail"
+                ><i class="fas fa-envelope" aria-hidden="true"></i
+              ></a>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="secao" id="experiencia">
+        <h2>Experiência</h2>
+
+        <article class="emprego">
+          <div class="emprego-topo">
+            <h3>Analista de Sistemas</h3>
+            <p>Compuwise Informática</p>
+            <p class="periodo">08/2022 até hoje</p>
+          </div>
+
+          <div>
+            <p class="resumo">
+              Plataforma web de vendas usada pelo comercial e por representantes
+              de grandes marcas do varejo de moda.
+            </p>
+            <ul class="lista">
+              <li>
+                <strong>Atendimento N1/N2:</strong> análise e resolução de
+                chamados de grandes marcas do varejo.
+              </li>
+              <li>
+                <strong>Escalonamento técnico:</strong> envio ao desenvolvimento
+                com o erro documentado, os dados do caso e as requisições cURL
+                prontas para reproduzir a falha.
+              </li>
+              <li>
+                <strong>APIs e integração com ERP:</strong> testes de APIs REST
+                no Postman, depuração de erros e tratamento de falhas no envio de
+                pedidos.
+              </li>
+              <li>
+                <strong>Banco de dados:</strong> correções em SQL e investigação
+                de causa raiz, reduzindo a reincidência de chamados.
+              </li>
+              <li>
+                <strong>Ambientes:</strong> criação de sistemas de homologação e
+                produção, com parametrização do banco de dados.
+              </li>
+              <li>
+                <strong>Microsoft Azure:</strong> provisionamento e configuração
+                de recursos, criação e manutenção de bancos de dados.
+              </li>
+              <li>
+                <strong>Azure DevOps:</strong> gestão de branches e releases,
+                execução de pipelines, rotinas de atualização e publicação de
+                versões.
+              </li>
+              <li>
+                <strong>Projetos com IA:</strong> testes e melhorias contínuas em
+                projetos internos desenvolvidos com Claude Code.
+              </li>
+            </ul>
+          </div>
+</article>
+
+        <article class="emprego">
+          <div class="emprego-topo">
+            <h3>Auxiliar Administrativo</h3>
+            <p>Brasnica</p>
+            <p class="periodo">07/2021 a 08/2022</p>
+          </div>
+          <p>
+            Jovem aprendiz, com rotinas administrativas e controle de qualidade
+            documental.
+          </p>
+        </article>
+      </section>
+
+      <section class="secao" id="projetos">
+        <h2>Projetos</h2>
+
+        <article class="destaque">
+          <div class="destaque-texto">
+            <h3>Análise de Faturas</h3>
+            <p>
+              Site para monitorar as faturas do cartão. Você importa o CSV, a IA
+              separa os gastos por categoria e o painel mostra o saldo do mês
+              com sugestões de economia.
+            </p>
+            <ul class="lista">
+              <li>Resumo mensal com receitas, faturas e gastos fixos</li>
+              <li>Chat com IA para tirar dúvidas sobre o mês</li>
+              <li>Login com JWT e dados separados por usuário</li>
+              <li>Testes automatizados com xUnit</li>
+            </ul>
+            <ul class="etiquetas" aria-label="Tecnologias">
+              <li>C#</li>
+              <li>ASP.NET Core</li>
+              <li>Blazor</li>
+              <li>Entity Framework</li>
+              <li>PostgreSQL</li>
+              <li>Gemini</li>
+            </ul>
+            <div class="acoes">
+              <a class="botao" href="./demo-faturas/index.html"
+                >Ver demonstração</a
+              >
+            </div>
+            <p class="nota">
+              A demonstração usa só dados fictícios. O sistema real tem acesso
+              restrito.
+            </p>
+          </div>
+
+          <!-- Ilustração do painel, feita em HTML e CSS com valores fictícios -->
+          <figure class="painel">
+            <div class="painel-tela">
+              <p class="painel-titulo">Resumo do mês</p>
+              <div class="painel-saldo">
+                <span>Receitas <b>R$ 4.200</b></span>
+                <span>Faturas <b>R$ 1.400</b></span>
+                <span>Gastos fixos <b>R$ 1.500</b></span>
+                <span class="total">Saldo <b>R$ 1.300</b></span>
+              </div>
+              <div class="painel-grafico">
+                <div class="rosca" aria-hidden="true"></div>
+                <ul>
+                  <li><i class="c1"></i>Mercado <b>R$ 620</b></li>
+                  <li><i class="c2"></i>Alimentação <b>R$ 410</b></li>
+                  <li><i class="c3"></i>Transporte <b>R$ 230</b></li>
+                  <li><i class="c4"></i>Assinaturas <b>R$ 140</b></li>
+                </ul>
+              </div>
+            </div>
+            <figcaption>Ilustração do painel com dados fictícios</figcaption>
+          </figure>
+        </article>
+
+        <article class="destaque">
+          <div class="destaque-texto">
+            <h3>Analisador de Logs</h3>
+            <p class="situacao">Em desenvolvimento</p>
+            <p>
+              API que recebe o log de uma aplicação e devolve um resumo: linhas
+              por nível, período e erros repetidos agrupados. A ideia veio da
+              rotina de investigar incidentes.
+            </p>
+            <ul class="etiquetas" aria-label="Tecnologias previstas">
+              <li>C#</li>
+              <li>ASP.NET Core</li>
+              <li>API REST</li>
+            </ul>
+            <div class="acoes">
+              <a class="botao" href="./demo-logs/index.html"
+                >Testar o modelo interativo</a
+              >
+            </div>
+            <p class="nota">
+              O modelo roda no navegador, com um log fictício. A API em C# é a
+              próxima etapa.
+            </p>
+          </div>
+
+          <figure class="painel">
+            <pre class="codigo">POST /api/logs/analisar
+
+{
+  "totalLinhas": 11,
+  "niveis": { "ERROR": 4, "WARN": 2, "INFO": 4 },
+  "erros": [
+    {
+      "servico": "ErpService",
+      "mensagem": "Tempo esgotado ao enviar pedido #",
+      "quantidade": 3
+    }
+  ]
+}</pre>
+            <figcaption>Trecho da resposta planejada para a API</figcaption>
+          </figure>
+        </article>
+
+        <h3 class="subtitulo">Projetos de front-end</h3>
+        <ul class="galeria">
           <li>
-            <a
-              href="https://www.linkedin.com/in/gabriel-saraiva-52204b23b/"
-              title="Ir para o LinkedIn"
-              target="_blank"
-            >
-              <i class="fab fa-linkedin-in"></i>
+            <a href="https://gabriel-saraivam.github.io/Pokemon-Listagem-API/" target="_blank" rel="noopener">
+              <img src="./src/imagens/projeto-listagem-pokemon.jpg" alt="" width="504" height="953" loading="lazy" />
+              <strong>Listagem de Pokémon</strong>
+              <span>Consumo de API pública com JavaScript</span>
             </a>
           </li>
-
           <li>
-            <a
-              href="https://wa.me/21973859551"
-              title="Enviar Mensagem no WhatsApp"
-              target="_blank"
-            >
-              <i class="fab fa-whatsapp"></i>
+            <a href="https://gabriel-saraivam.github.io/X-Men-Landing-Page/" target="_blank" rel="noopener">
+              <img src="./src/imagens/projeto-x-men.jpg" alt="" width="500" height="956" loading="lazy" />
+              <strong>X-Men</strong>
+              <span>Seletor de personagens</span>
             </a>
           </li>
-
           <li>
-            <a
-              href="https://github.com/Gabriel-SaraivaM"
-              title="Ir para o GitHub"
-              target="_blank"
-            >
-              <i class="fab fa-github"></i>
+            <a href="https://gabriel-saraivam.github.io/One-Piece-Landing-Page/" target="_blank" rel="noopener">
+              <img src="./src/imagens/projeto-one-piece.jpg" alt="" width="515" height="957" loading="lazy" />
+              <strong>One Piece</strong>
+              <span>Landing page responsiva</span>
             </a>
           </li>
-
-          <!-- <li>
-            <a
-              href="https://www.instagram.com/nomedousuario"
-              title="Ir para o Instagram"
-              target="_blank"
-            >
-              <i class="fab fa-instagram"></i>
+          <li>
+            <a href="https://gabriel-saraivam.github.io/GTA-Landing-Page/" target="_blank" rel="noopener">
+              <img src="./src/imagens/projeto-gta.jpg" alt="" width="501" height="960" loading="lazy" />
+              <strong>GTA</strong>
+              <span>Página de apresentação</span>
             </a>
-          </li> -->
+          </li>
+          <li>
+            <a href="https://gabriel-saraivam.github.io/Netflix-Clone-UI/" target="_blank" rel="noopener">
+              <img src="./src/imagens/projeto-netflix.jpg" alt="" width="700" height="646" loading="lazy" />
+              <strong>Netflix</strong>
+              <span>Clone da interface em HTML e CSS</span>
+            </a>
+          </li>
         </ul>
+      </section>
+
+      <section class="secao" id="habilidades">
+        <h2>Habilidades</h2>
+        <dl class="habilidades">
+          <div>
+            <dt>Banco de dados</dt>
+            <dd>SQL intermediário (consultas complexas e JOINs), SQL Server, Azure Data Studio</dd>
+          </div>
+          <div>
+            <dt>APIs</dt>
+            <dd>REST, Postman, cURL</dd>
+          </div>
+          <div>
+            <dt>Cloud e DevOps</dt>
+            <dd>Microsoft Azure, Azure DevOps (branches, releases e pipelines CI/CD), Git</dd>
+          </div>
+          <div>
+            <dt>Suporte</dt>
+            <dd>Jira, análise de logs, troubleshooting, gestão de incidentes, homologação e implantação</dd>
+          </div>
+          <div>
+            <dt>Desenvolvimento</dt>
+            <dd>HTML, CSS e JavaScript, depuração no Visual Studio, C# (em estudo), Claude Code</dd>
+          </div>
+          <div>
+            <dt>BI</dt>
+            <dd>Power BI (nível básico)</dd>
+          </div>
+          <div>
+            <dt>Idiomas</dt>
+            <dd>Inglês intermediário</dd>
+          </div>
+          <div>
+            <dt>Competências pessoais</dt>
+            <dd>Comunicação com o cliente, trabalho em equipe e pensamento analítico</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="secao" id="formacao">
+        <h2>Formação</h2>
+        <div class="formacao">
+          <div>
+            <h3>Projetos de Cloud Computing</h3>
+            <p>Pós-graduação, Descomplica</p>
+            <p class="periodo">Em andamento</p>
+
+            <h3>Desenvolvimento Full Stack</h3>
+            <p>Pós-graduação, Descomplica</p>
+            <p class="periodo">Concluída em 04/2026</p>
+
+<h3>Análise e Desenvolvimento de Sistemas</h3>
+            <p>Ensino superior, Descomplica</p>
+            <p class="periodo">Concluído em 09/2024</p>
+          </div>
+
+          <div>
+            <h3>Cursos</h3>
+            <ul class="cursos">
+              <li>Power BI na prática + SQL Server <span>Udemy, em andamento</span></li>
+              <li>Fundamentos do C# <span>Balta.io, em andamento</span></li>
+              <li>Começando com Angular <span>Balta.io</span></li>
+              <li>Fundamentos de Git <span>Balta.io</span></li>
+              <li>Sites Responsivos <span>Balta.io</span></li>
+              <li>Fundamentos do HTML e CSS <span>Udemy</span></li>
+              <li>Banco de Dados (SQL) <span>Fundação Bradesco</span></li>
+              <li>Análise de dados no Power BI <span>Fundação Bradesco</span></li>
+              <li>Python Básico <span>Fundação Bradesco</span></li>
+              <li>SharePoint <span>Fundação Bradesco</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="contato" id="contato">
+      <h2>Vamos conversar?</h2>
+      <p>Estou em Carapicuíba, SP. Me chame por onde preferir.</p>
+      <div class="acoes">
+        <a class="botao" href="https://wa.me/5511963052979" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="botao vazado" href="mailto:gabrielsaraiva40@gmail.com">gabrielsaraiva40@gmail.com</a>
+        <a class="botao vazado" href="https://www.linkedin.com/in/gabriel-saraiva-52204b23b/" target="_blank" rel="noopener">LinkedIn</a>
       </div>
-
-      <div class="container-foto">
-        <div class="foto sombra-interna">
-          <img
-            src="./src/imagens/Perfil.jpg"
-            alt="foto do portfólio do Gabriel"
-          />
-        </div>
-      </div>
-    </section>
-    <section class="projetos" id="projetos">
-      <h2 class="titulo">Meus projetos</h2>
-
-      <div class="container-projetos">
-        <div class="projeto ativo">
-          <a
-            href="https://gabriel-saraivam.github.io/Projeto-GTA/"
-            target="_blank"
-          >
-            <img
-              src="./src/imagens/projeto-gta.png"
-              alt="Projeto Landing page GTA"
-            />
-            <h3>Projeto 1</h3>
-
-            <div class="informacoes-projeto">
-              <p>Projeto feito usando HTML, CSS e JavaScript</p>
-              <!-- <p>🔗 Ver no GitHub Pages</p> -->
-            </div>
-          </a>
-        </div>
-
-        <div class="projeto ativo">
-          <a
-            href="https://gabriel-saraivam.github.io/Projeto-Listagem-Pokemon/"
-            target="_blank"
-          >
-            <img
-              src="./src/imagens/projeto-listagem-pokemon.png"
-              alt="Projeto listagem de pokemons"
-            />
-            <h3>Projeto 2</h3>
-            <div class="informacoes-projeto">
-              <p>Projeto feito usando HTML, CSS e JavaScript</p>
-              <!-- <p>🔗 Ver no GitHub Pages</p> -->
-            </div>
-          </a>
-        </div>
-
-        <div class="projeto ativo">
-          <a
-            href="https://gabriel-saraivam.github.io/Projeto-OnePiece/"
-            target="_blank"
-          >
-            <img
-              src="./src/imagens/projeto-one-piece.png"
-              alt="Projeto landing page One Piece"
-            />
-            <h3>Projeto 3</h3>
-            <div class="informacoes-projeto">
-              <p>Projeto feito usando HTML, CSS e JavaScript</p>
-              <!-- <p>🔗 Ver no GitHub Pages</p> -->
-            </div>
-          </a>
-        </div>
-
-        <div class="projeto ativo">
-          <a
-            href="https://gabriel-saraivam.github.io/Projeto-Xmen/"
-            target="_blank"
-          >
-            <img
-              src="./src/imagens/projeto-x-men.png"
-              alt="Projeto seletor de personagens x-men"
-            />
-            <h3>Projeto 4</h3>
-            <div class="informacoes-projeto">
-              <p>Projeto feito usando HTML, CSS e JavaScript</p>
-              <!-- <p>🔗 Ver no GitHub Pages</p> -->
-            </div>
-          </a>
-        </div>
-
-        <div class="projeto ativo">
-          <a
-            href="https://gabriel-saraivam.github.io/Projeto-Netflix/"
-            target="_blank"
-          >
-            <img
-              src="./src/imagens/projeto-netflix.png"
-              alt="Projeto login Netlix"
-            />
-            <h3>Projeto 5</h3>
-            <div class="informacoes-projeto">
-              <p>Projeto feito usando HTML e CSS</p>
-              <!-- <p>🔗 Ver no GitHub Pages</p> -->
-            </div>
-          </a>
-        </div>
-
-        <div class="projeto">
-          <a href="#" target="_blank">
-            <img
-              src="./src/imagens/Em desenvolvimento.jpg"
-              alt="Projeto landing page Mario"
-            />
-            <h3>Projeto 5</h3>
-            <div class="informacoes-projeto">
-              <p>Em desenvolvimento</p>
-              <!-- <p>🔗 Ver no GitHub Pages</p> -->
-            </div>
-          </a>
-        </div>
-
-        <div class="projeto">
-          <a href="#" target="_blank">
-            <img
-              src="./src/imagens/Em desenvolvimento.jpg"
-              alt="Capa do projeto"
-            />
-            <h3>Projeto 6</h3>
-            <div class="informacoes-projeto">
-              <p>Em desenvolvimento</p>
-              <!-- <p>🔗 Ver no GitHub Pages</p> -->
-            </div>
-          </a>
-        </div>
-
-        <div class="projeto">
-          <a href="#" target="_blank">
-            <img
-              src="./src/imagens/Em desenvolvimento.jpg"
-              alt="Capa do projeto"
-            />
-            <h3>Projeto 7</h3>
-            <div class="informacoes-projeto">
-              <p>Em desenvolvimento</p>
-              <!-- <p>🔗 Ver no GitHub Pages</p> -->
-            </div>
-          </a>
-        </div>
-
-        <div class="projeto">
-          <a href="#" target="_blank">
-            <img
-              src="./src/imagens/Em desenvolvimento.jpg"
-              alt="Capa do projeto"
-            />
-            <h3>Projeto 8</h3>
-            <div class="informacoes-projeto">
-              <p>Em desenvolvimento</p>
-              <!-- <p>🔗 Ver no GitHub Pages</p> -->
-            </div>
-          </a>
-        </div>
-      </div>
-
-      <button class="btn-mostrar-projetos">Mostrar mais</button>
-    </section>
-
-    <script src="./src/js/index.js"></script>
+    </footer>
   </body>
 </html>
