@@ -29,6 +29,7 @@
       textarea { resize: vertical; display: block; }
       pre { overflow: auto; }
       .botoes { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 14px; }
+      #situacao { margin: 12px 0 0; }
       button { min-height: 44px; padding: 10px 24px; border: 1px solid #9443d8; border-radius: 50px; background: #9443d8; color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
       button:hover { background: #7a2fbb; }
       button.vazado { background: none; border-color: #fff; }
@@ -67,6 +68,7 @@
           <button id="analisar">Analisar</button>
           <button id="exemplo" class="vazado">Restaurar exemplo</button>
         </div>
+        <p class="suave" id="situacao" role="status">Exemplo já analisado. Edite o log e clique em Analisar.</p>
       </section>
 
       <section>
@@ -169,8 +171,17 @@ linha fora do formato
           : [criar("li", "Nenhum erro encontrado.")]));
       }
 
-      el("analisar").addEventListener("click", mostrar);
-      el("exemplo").addEventListener("click", () => { el("log").value = EXEMPLO; mostrar(); });
+      // Confirma o clique mesmo quando o resultado não muda.
+      function avisar(texto) {
+        el("situacao").textContent = `${texto} às ${new Date().toLocaleTimeString("pt-BR")}.`;
+      }
+
+      el("analisar").addEventListener("click", () => { mostrar(); avisar("Log analisado"); });
+      el("exemplo").addEventListener("click", () => {
+        el("log").value = EXEMPLO;
+        mostrar();
+        avisar("Exemplo restaurado e analisado");
+      });
       el("log").value = EXEMPLO;
       mostrar();
     </script>
