@@ -84,6 +84,10 @@
     grid-template-columns: 1fr 1fr;
   }
 
+  .cartoes {
+    grid-template-columns: 1fr;
+  }
+
   .habilidades {
     grid-template-columns: 1fr;
     gap: 20px;
